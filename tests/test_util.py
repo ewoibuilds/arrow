@@ -77,10 +77,7 @@ class TestUtil:
         with pytest.raises(ValueError):
             util.validate_ordinal(0)
 
-        try:
-            util.validate_ordinal(1)
-        except (ValueError, TypeError) as exp:
-            pytest.fail(f"Exception raised when shouldn't have ({type(exp)}).")
+        util.validate_ordinal(1)
 
         try:
             util.validate_ordinal(datetime.max.toordinal())
