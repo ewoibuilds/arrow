@@ -13,7 +13,6 @@ from typing import (
     Tuple,
     Type,
     Union,
-    cast,
 )
 
 TimeFrameLiteral = Literal[
@@ -270,8 +269,10 @@ class Locale:
         return {elem.lower(): i for i, elem in enumerate(lst[1:], 1)}
 
     def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
-        # TODO: remove cast
-        return cast(str, self.timeframes[timeframe]).format(trunc(abs(delta)))
+        humanized = self.timeframes[timeframe]
+        if not isinstance(humanized, str):
+            raise TypeError(f"Timeframe {timeframe!r} is not a format string.")
+        return humanized.format(trunc(abs(delta)))
 
     def _format_relative(
         self,
