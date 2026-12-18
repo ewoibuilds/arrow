@@ -232,10 +232,10 @@ class TestDateTimeParserParse:
 
         # NOTE: timestamps cannot be parsed from natural language strings (by removing the ^...$) because it will
         # break cases like "15 Jul 2000" and a format list (see issue #447)
+        natural_lang_string = "Meet me at {} at the restaurant.".format(
+            float_timestamp
+        )
         with pytest.raises(ParserError):
-            natural_lang_string = "Meet me at {} at the restaurant.".format(
-                float_timestamp
-            )
             self.parser.parse(natural_lang_string, "X")
 
         with pytest.raises(ParserError):
