@@ -75,7 +75,7 @@ class ArrowFactory:
     def get(
         self,
         __arg1: str,
-        __arg2: Union[str, List[str]],
+        __arg2: "str | List[str]",
         *,
         locale: str = DEFAULT_LOCALE,
         tzinfo: Optional[TZ_EXPR] = None,
