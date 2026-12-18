@@ -327,7 +327,7 @@ class TestArrowAttribute:
 @pytest.mark.usefixtures("time_utcnow")
 class TestArrowComparison:
     def test_eq(self):
-        assert self.arrow == self.arrow
+        assert self.arrow == self.arrow.clone()
         assert self.arrow == self.arrow.datetime
         assert not (self.arrow == "abc")
 
