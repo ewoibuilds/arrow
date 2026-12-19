@@ -240,7 +240,7 @@ class TestTestArrowRepresentation:
     def test_format_no_format_string(self):
         result = f"{self.arrow}"
 
-        assert result == str(self.arrow)
+        assert str(self.arrow) == result
 
     def test_clone(self):
         result = self.arrow.clone()
