@@ -10,7 +10,7 @@ from datetime import date, datetime, timezone
 from datetime import tzinfo as dt_tzinfo
 from decimal import Decimal
 from time import struct_time
-from typing import Any, List, Optional, Tuple, Type, Union, overload
+from typing import Any, Dict, List, Optional, Tuple, Type, Union, overload
 
 from arrow import parser
 from arrow.arrow import TZ_EXPR, Arrow
@@ -211,55 +211,72 @@ class ArrowFactory:
             return self.type.utcnow()
 
         if arg_count == 1:
-            arg = args[0]
-            if isinstance(arg, Decimal):
-                arg = float(arg)
+            return self._get_from_one_arg(args[0], tz, locale, normalize_whitespace)
 
-            # (None) -> raises an exception
-            if arg is None:
-                raise TypeError("Cannot parse argument of type None.")
+        return self._get_from_args(
+            args, kwargs, arg_count, tz, locale, normalize_whitespace
+        )
 
-            # try (int, float) -> from timestamp @ tzinfo
-            elif not isinstance(arg, str) and is_timestamp(arg):
-                if tz is None:
-                    # set to UTC by default
-                    tz = timezone.utc
-                return self.type.fromtimestamp(arg, tzinfo=tz)
+    def _get_from_one_arg(
+        self, arg: Any, tz: Any, locale: str, normalize_whitespace: bool
+    ) -> Arrow:
+        if isinstance(arg, Decimal):
+            arg = float(arg)
 
-            # (Arrow) -> from the object's datetime @ tzinfo
-            elif isinstance(arg, Arrow):
-                return self.type.fromdatetime(arg.datetime, tzinfo=tz)
+        # (None) -> raises an exception
+        if arg is None:
+            raise TypeError("Cannot parse argument of type None.")
 
-            # (datetime) -> from datetime @ tzinfo
-            elif isinstance(arg, datetime):
-                return self.type.fromdatetime(arg, tzinfo=tz)
+        # try (int, float) -> from timestamp @ tzinfo
+        elif not isinstance(arg, str) and is_timestamp(arg):
+            if tz is None:
+                # set to UTC by default
+                tz = timezone.utc
+            return self.type.fromtimestamp(arg, tzinfo=tz)
 
-            # (date) -> from date @ tzinfo
-            elif isinstance(arg, date):
-                return self.type.fromdate(arg, tzinfo=tz)
+        # (Arrow) -> from the object's datetime @ tzinfo
+        elif isinstance(arg, Arrow):
+            return self.type.fromdatetime(arg.datetime, tzinfo=tz)
 
-            # (tzinfo) -> now @ tzinfo
-            elif isinstance(arg, dt_tzinfo):
-                return self.type.now(tzinfo=arg)
+        # (datetime) -> from datetime @ tzinfo
+        elif isinstance(arg, datetime):
+            return self.type.fromdatetime(arg, tzinfo=tz)
 
-            # (str) -> parse @ tzinfo
-            elif isinstance(arg, str):
-                dt = parser.DateTimeParser(locale).parse_iso(arg, normalize_whitespace)
-                return self.type.fromdatetime(dt, tzinfo=tz)
+        # (date) -> from date @ tzinfo
+        elif isinstance(arg, date):
+            return self.type.fromdate(arg, tzinfo=tz)
 
-            # (struct_time) -> from struct_time
-            elif isinstance(arg, struct_time):
-                return self.type.utcfromtimestamp(calendar.timegm(arg))
+        # (tzinfo) -> now @ tzinfo
+        elif isinstance(arg, dt_tzinfo):
+            return self.type.now(tzinfo=arg)
 
-            # (iso calendar) -> convert then from date @ tzinfo
-            elif isinstance(arg, tuple) and len(arg) == 3:
-                d = iso_to_gregorian(*arg)
-                return self.type.fromdate(d, tzinfo=tz)
+        # (str) -> parse @ tzinfo
+        elif isinstance(arg, str):
+            dt = parser.DateTimeParser(locale).parse_iso(arg, normalize_whitespace)
+            return self.type.fromdatetime(dt, tzinfo=tz)
 
-            else:
-                raise TypeError(f"Cannot parse single argument of type {type(arg)!r}.")
+        # (struct_time) -> from struct_time
+        elif isinstance(arg, struct_time):
+            return self.type.utcfromtimestamp(calendar.timegm(arg))
 
-        elif arg_count == 2:
+        # (iso calendar) -> convert then from date @ tzinfo
+        elif isinstance(arg, tuple) and len(arg) == 3:
+            d = iso_to_gregorian(*arg)
+            return self.type.fromdate(d, tzinfo=tz)
+
+        else:
+            raise TypeError(f"Cannot parse single argument of type {type(arg)!r}.")
+
+    def _get_from_args(
+        self,
+        args: Tuple[Any, ...],
+        kwargs: Dict[str, Any],
+        arg_count: int,
+        tz: Any,
+        locale: str,
+        normalize_whitespace: bool,
+    ) -> Arrow:
+        if arg_count == 2:
             arg_1, arg_2 = args[0], args[1]
 
             if isinstance(arg_1, datetime):
@@ -293,8 +310,7 @@ class ArrowFactory:
                 )
 
         # 3+ args -> datetime-like via constructor
-        else:
-            return self.type(*args, **kwargs)
+        return self.type(*args, **kwargs)
 
     def utcnow(self) -> Arrow:
         """Returns an :class:`Arrow <arrow.arrow.Arrow>` object, representing "now" in UTC time.
