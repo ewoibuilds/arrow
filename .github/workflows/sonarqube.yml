@@ -38,6 +38,14 @@ jobs:
         uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
         with:
           export-env: "false"
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Test with coverage
+        run: |
+          python -m pip install --require-hashes --only-binary :all: --no-deps -r requirements/ci-tests-py314.lock
+          python -m pytest
       - name: Analyse
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         env:
@@ -49,3 +57,5 @@ jobs:
             -Dsonar.sources=.
             -Dsonar.exclusions=tests/**
             -Dsonar.tests=tests
+            -Dsonar.python.coverage.reportPaths=coverage.xml
+            -Dsonar.python.xunit.reportPath=junit.xml
