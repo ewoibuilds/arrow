@@ -13,10 +13,10 @@ FORMAT_RFC822: Final[str] = "ddd, DD MMM YY HH:mm:ss Z"
 FORMAT_RFC850: Final[str] = "dddd, DD-MMM-YY HH:mm:ss ZZZ"
 FORMAT_RFC1036: Final[str] = "ddd, DD MMM YY HH:mm:ss Z"
 FORMAT_RFC1123: Final[str] = "ddd, DD MMM YYYY HH:mm:ss Z"
-FORMAT_RFC2822: Final[str] = "ddd, DD MMM YYYY HH:mm:ss Z"
+FORMAT_RFC2822: Final[str] = FORMAT_RFC1123
 FORMAT_RFC3339: Final[str] = FORMAT_ATOM
 FORMAT_RFC3339_STRICT: Final[str] = "YYYY-MM-DDTHH:mm:ssZZ"
-FORMAT_RSS: Final[str] = "ddd, DD MMM YYYY HH:mm:ss Z"
+FORMAT_RSS: Final[str] = FORMAT_RFC1123
 FORMAT_W3C: Final[str] = FORMAT_ATOM
 
 
