@@ -43,6 +43,7 @@ _TimeFrameElements = Union[
 _locale_map: Dict[str, Type["Locale"]] = {}
 
 _OKTOBER = "október"
+_OM_FUTURE = "om {0}"
 
 
 def get_locale(name: str) -> "Locale":
@@ -795,7 +796,7 @@ class SwedishLocale(Locale):
     names = ["sv", "sv-se"]
 
     past = "för {0} sen"
-    future = "om {0}"
+    future = _OM_FUTURE
     and_word = "och"
 
     timeframes = {
@@ -2166,7 +2167,7 @@ class NorwegianLocale(Locale):
     names = ["nb", "nb-no"]
 
     past = "for {0} siden"
-    future = "om {0}"
+    future = _OM_FUTURE
 
     timeframes = {
         "now": "nå nettopp",
@@ -2237,7 +2238,7 @@ class NewNorwegianLocale(Locale):
     names = ["nn", "nn-no"]
 
     past = "for {0} sidan"
-    future = "om {0}"
+    future = _OM_FUTURE
 
     timeframes = {
         "now": "no nettopp",
@@ -2984,7 +2985,7 @@ class DanishLocale(Locale):
     names = ["da", "da-dk"]
 
     past = "for {0} siden"
-    future = "om {0}"
+    future = _OM_FUTURE
     and_word = "og"
 
     timeframes = {
