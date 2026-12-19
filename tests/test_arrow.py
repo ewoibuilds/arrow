@@ -643,8 +643,9 @@ class TestArrowPickling:
 
 class TestArrowReplace:
     def test_not_attr(self):
+        arw = arrow.Arrow.utcnow()
         with pytest.raises(ValueError):
-            arrow.Arrow.utcnow().replace(abc=1)
+            arw.replace(abc=1)
 
     def test_replace(self):
         arw = arrow.Arrow(2013, 5, 5, 12, 30, 45)
