@@ -309,7 +309,7 @@ class DateTimeParser:
 
         if has_time:
             if has_space_divider:
-                date_string, time_string = datetime_string.split(" ", 1)
+                _, time_string = datetime_string.split(" ", 1)
             else:
                 date_string, time_string = datetime_string.split("T", 1)
 
