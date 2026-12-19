@@ -4,6 +4,8 @@ methods for use as a module API.
 
 """
 
+from __future__ import annotations
+
 from datetime import date, datetime
 from datetime import tzinfo as dt_tzinfo
 from time import struct_time
@@ -40,17 +42,17 @@ def get(
 
 @overload
 def get(
-    __obj: Union[
-        Arrow,
-        datetime,
-        date,
-        struct_time,
-        dt_tzinfo,
-        int,
-        float,
-        str,
-        Tuple[int, int, int],
-    ],
+    __obj: (
+        Arrow
+        | datetime
+        | date
+        | struct_time
+        | dt_tzinfo
+        | int
+        | float
+        | str
+        | Tuple[int, int, int]
+    ),
     *,
     locale: str = DEFAULT_LOCALE,
     tzinfo: Optional[TZ_EXPR] = None,
