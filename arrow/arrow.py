@@ -781,13 +781,13 @@ class Arrow:
         )
         while True:
             try:
-                intvlStart, intvl_end = next(spanRange)
+                intvl_start, intvl_end = next(spanRange)
                 for _ in range(interval - 1):
                     try:
                         _, intvl_end = next(spanRange)
                     except StopIteration:
                         continue
-                yield intvlStart, intvl_end
+                yield intvl_start, intvl_end
             except StopIteration:
                 return
 
