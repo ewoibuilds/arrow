@@ -239,8 +239,9 @@ class TestTestArrowRepresentation:
 
     def test_format_no_format_string(self):
         result = f"{self.arrow}"
+        expected = str(self.arrow)
 
-        assert result == str(self.arrow)
+        assert result == expected
 
     def test_clone(self):
         result = self.arrow.clone()
