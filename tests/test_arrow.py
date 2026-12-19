@@ -241,7 +241,7 @@ class TestTestArrowRepresentation:
         result = f"{self.arrow}"
         expected = str(self.arrow)
 
-        assert result == expected
+        assert expected == result
 
     def test_clone(self):
         result = self.arrow.clone()
