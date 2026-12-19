@@ -42,6 +42,8 @@ _TimeFrameElements = Union[
 
 _locale_map: Dict[str, Type["Locale"]] = {}
 
+_OKTOBER = "október"
+
 
 def get_locale(name: str) -> "Locale":
     """Returns an appropriate :class:`Locale <arrow.locales.Locale>`
@@ -2945,7 +2947,7 @@ class IcelandicLocale(Locale):
         "júlí",
         "ágúst",
         "september",
-        "október",
+        _OKTOBER,
         "nóvember",
         "desember",
     ]
@@ -3392,7 +3394,7 @@ class SlovakLocale(Locale):
         "júl",
         "august",
         "september",
-        "október",
+        _OKTOBER,
         "november",
         "december",
     ]
@@ -3890,7 +3892,7 @@ class HungarianLocale(Locale):
         "július",
         "augusztus",
         "szeptember",
-        "október",
+        _OKTOBER,
         "november",
         "december",
     ]
