@@ -694,7 +694,7 @@ class TestArrowReplace:
             arrow.utcnow().replace(fold=1, quarter=1)
 
         with pytest.raises(AttributeError):
-            arrow.utcnow().replace(quarter=1, fold=1)
+            arrow.utcnow(quarter=1, fold=1)
 
     def test_replace_other_kwargs(self):
         with pytest.raises(AttributeError):
