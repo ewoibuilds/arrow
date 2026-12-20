@@ -680,8 +680,9 @@ class TestArrowReplace:
         assert arw.replace(minute=50, fold=1) == arrow.Arrow(2013, 5, 5, 12, 50, 45)
 
     def test_replace_week(self):
+        arw = arrow.Arrow.utcnow()
         with pytest.raises(ValueError):
-            arrow.Arrow.utcnow().replace(week=1)
+            arw.replace(week=1)
 
     def test_replace_quarter(self):
         with pytest.raises(ValueError):
