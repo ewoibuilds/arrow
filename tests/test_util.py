@@ -102,8 +102,9 @@ class TestUtil:
         class InvalidOrdinal:
             pass
 
+        invalid_ordinal = InvalidOrdinal()
         with pytest.raises(TypeError):
-            util.validate_ordinal(InvalidOrdinal())
+            util.validate_ordinal(invalid_ordinal)
         with pytest.raises(TypeError):
             util.validate_ordinal(full_datetime)
 
