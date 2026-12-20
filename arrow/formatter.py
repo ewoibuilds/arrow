@@ -26,7 +26,29 @@ class DateTimeFormatter:
     # emulated in Python's re library, see https://stackoverflow.com/a/13577411/2701578
 
     _FORMAT_RE: Final[Pattern[str]] = re.compile(
-        r"(\[(?:(?=(?P<literal>[^]]))(?P=literal))*\]|YYY?Y?|MM?M?M?|Do|DD?D?D?|d?dd?d?|HH?|hh?|mm?|ss?|SS?S?S?S?S?|ZZ?Z?|a|A|X|x|W)"
+        "({})".format(
+            "|".join(
+                (
+                    r"\[(?:(?=(?P<literal>[^]]))(?P=literal))*\]",
+                    "YYY?Y?",
+                    "MM?M?M?",
+                    "Do",
+                    "DD?D?D?",
+                    "d?dd?d?",
+                    "HH?",
+                    "hh?",
+                    "mm?",
+                    "ss?",
+                    "SS?S?S?S?S?",
+                    "ZZ?Z?",
+                    "a",
+                    "A",
+                    "X",
+                    "x",
+                    "W",
+                )
+            )
+        )
     )
 
     locale: locales.Locale
