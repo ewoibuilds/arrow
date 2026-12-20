@@ -2,7 +2,7 @@
 
 import re
 from datetime import datetime, timedelta, timezone
-from typing import Final, Optional, Pattern, cast
+from typing import Final, Optional, Pattern, cast, final
 
 from arrow import locales
 from arrow.constants import DEFAULT_LOCALE
@@ -34,6 +34,7 @@ class DateTimeFormatter:
     def __init__(self, locale: str = DEFAULT_LOCALE) -> None:
         self.locale = locales.get_locale(locale)
 
+    @final
     def format(cls, dt: datetime, fmt: str) -> str:
         # FIXME: _format_token() is nullable
         return cls._FORMAT_RE.sub(
