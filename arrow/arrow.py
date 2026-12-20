@@ -715,9 +715,7 @@ class Arrow:
                 ceil = end
                 if bounds[1] == ")":
                     ceil += relativedelta(microseconds=-1)
-            if floor == end:
-                break
-            elif floor + relativedelta(microseconds=-1) == end:
+            if floor == end or floor + relativedelta(microseconds=-1) == end:
                 break
             yield floor, ceil
 
