@@ -685,8 +685,9 @@ class TestArrowReplace:
             arw.replace(week=1)
 
     def test_replace_quarter(self):
+        arw = arrow.Arrow.utcnow()
         with pytest.raises(ValueError):
-            arrow.Arrow.utcnow().replace(quarter=1)
+            arw.replace(quarter=1)
 
     def test_replace_quarter_and_fold(self):
         with pytest.raises(AttributeError):
