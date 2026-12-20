@@ -2,7 +2,7 @@
 
 import re
 from datetime import datetime, timedelta, timezone
-from typing import Final, Optional, Pattern, cast
+from typing import Callable, Dict, Final, Optional, Pattern, cast
 
 from arrow import locales
 from arrow.constants import DEFAULT_LOCALE
@@ -29,6 +29,42 @@ class DateTimeFormatter:
         r"(\[(?:(?=(?P<literal>[^]]))(?P=literal))*\]|YYY?Y?|MM?M?M?|Do|DD?D?D?|d?dd?d?|HH?|hh?|mm?|ss?|SS?S?S?S?S?|ZZ?Z?|a|A|X|x|W)"
     )
 
+    _SIMPLE_FORMATS: Final[
+        Dict[str, Callable[["DateTimeFormatter", datetime], Optional[str]]]
+    ] = {
+        "YYYY": lambda f, dt: f.locale.year_full(dt.year),
+        "YY": lambda f, dt: f.locale.year_abbreviation(dt.year),
+        "MMMM": lambda f, dt: f.locale.month_name(dt.month),
+        "MMM": lambda f, dt: f.locale.month_abbreviation(dt.month),
+        "MM": lambda f, dt: f"{dt.month:02d}",
+        "M": lambda f, dt: f"{dt.month}",
+        "DDDD": lambda f, dt: f"{dt.timetuple().tm_yday:03d}",
+        "DDD": lambda f, dt: f"{dt.timetuple().tm_yday}",
+        "DD": lambda f, dt: f"{dt.day:02d}",
+        "D": lambda f, dt: f"{dt.day}",
+        "Do": lambda f, dt: f.locale.ordinal_number(dt.day),
+        "dddd": lambda f, dt: f.locale.day_name(dt.isoweekday()),
+        "ddd": lambda f, dt: f.locale.day_abbreviation(dt.isoweekday()),
+        "d": lambda f, dt: f"{dt.isoweekday()}",
+        "HH": lambda f, dt: f"{dt.hour:02d}",
+        "H": lambda f, dt: f"{dt.hour}",
+        "hh": lambda f, dt: f"{dt.hour if 0 < dt.hour < 13 else abs(dt.hour - 12):02d}",
+        "h": lambda f, dt: f"{dt.hour if 0 < dt.hour < 13 else abs(dt.hour - 12)}",
+        "mm": lambda f, dt: f"{dt.minute:02d}",
+        "m": lambda f, dt: f"{dt.minute}",
+        "ss": lambda f, dt: f"{dt.second:02d}",
+        "s": lambda f, dt: f"{dt.second}",
+        "SSSSSS": lambda f, dt: f"{dt.microsecond:06d}",
+        "SSSSS": lambda f, dt: f"{dt.microsecond // 10:05d}",
+        "SSSS": lambda f, dt: f"{dt.microsecond // 100:04d}",
+        "SSS": lambda f, dt: f"{dt.microsecond // 1000:03d}",
+        "SS": lambda f, dt: f"{dt.microsecond // 10000:02d}",
+        "S": lambda f, dt: f"{dt.microsecond // 100000}",
+        "X": lambda f, dt: f"{dt.timestamp()}",
+        "x": lambda f, dt: f"{dt.timestamp() * 1_000_000:.0f}",
+        "ZZZ": lambda f, dt: dt.tzname(),
+    }
+
     locale: locales.Locale
 
     def __init__(self, locale: str = DEFAULT_LOCALE) -> None:
@@ -44,79 +80,9 @@ class DateTimeFormatter:
         if token and token.startswith("[") and token.endswith("]"):
             return token[1:-1]
 
-        if token == "YYYY":
-            return self.locale.year_full(dt.year)
-        if token == "YY":
-            return self.locale.year_abbreviation(dt.year)
-
-        if token == "MMMM":
-            return self.locale.month_name(dt.month)
-        if token == "MMM":
-            return self.locale.month_abbreviation(dt.month)
-        if token == "MM":
-            return f"{dt.month:02d}"
-        if token == "M":
-            return f"{dt.month}"
-
-        if token == "DDDD":
-            return f"{dt.timetuple().tm_yday:03d}"
-        if token == "DDD":
-            return f"{dt.timetuple().tm_yday}"
-        if token == "DD":
-            return f"{dt.day:02d}"
-        if token == "D":
-            return f"{dt.day}"
-
-        if token == "Do":
-            return self.locale.ordinal_number(dt.day)
-
-        if token == "dddd":
-            return self.locale.day_name(dt.isoweekday())
-        if token == "ddd":
-            return self.locale.day_abbreviation(dt.isoweekday())
-        if token == "d":
-            return f"{dt.isoweekday()}"
-
-        if token == "HH":
-            return f"{dt.hour:02d}"
-        if token == "H":
-            return f"{dt.hour}"
-        if token == "hh":
-            return f"{dt.hour if 0 < dt.hour < 13 else abs(dt.hour - 12):02d}"
-        if token == "h":
-            return f"{dt.hour if 0 < dt.hour < 13 else abs(dt.hour - 12)}"
-
-        if token == "mm":
-            return f"{dt.minute:02d}"
-        if token == "m":
-            return f"{dt.minute}"
-
-        if token == "ss":
-            return f"{dt.second:02d}"
-        if token == "s":
-            return f"{dt.second}"
-
-        if token == "SSSSSS":
-            return f"{dt.microsecond:06d}"
-        if token == "SSSSS":
-            return f"{dt.microsecond // 10:05d}"
-        if token == "SSSS":
-            return f"{dt.microsecond // 100:04d}"
-        if token == "SSS":
-            return f"{dt.microsecond // 1000:03d}"
-        if token == "SS":
-            return f"{dt.microsecond // 10000:02d}"
-        if token == "S":
-            return f"{dt.microsecond // 100000}"
-
-        if token == "X":
-            return f"{dt.timestamp()}"
-
-        if token == "x":
-            return f"{dt.timestamp() * 1_000_000:.0f}"
-
-        if token == "ZZZ":
-            return dt.tzname()
+        simple_format = self._SIMPLE_FORMATS.get(token or "")
+        if simple_format is not None:
+            return simple_format(self, dt)
 
         if token in ["ZZ", "Z"]:
             separator = ":" if token == "ZZ" else ""
