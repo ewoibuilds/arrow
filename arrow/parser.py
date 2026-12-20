@@ -616,7 +616,7 @@ class DateTimeParser:
             parts["year"] = 1900 + value if value > 68 else 2000 + value
 
         elif token in ["MMMM", "MMM"]:
-            # FIXME: month_number() is nullable
+            # value matched the locale's month-name regex, so month_number() finds it
             parts["month"] = self.locale.month_number(value.lower())  # type: ignore[typeddict-item]
 
         elif token in ["MM", "M"]:
