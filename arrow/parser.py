@@ -151,7 +151,12 @@ class DateTimeParser:
     """
 
     _FORMAT_RE: ClassVar[Pattern[str]] = re.compile(
-        r"(YYY?Y?|MM?M?M?|Do|DD?D?D?|d?d?d?d|HH?|hh?|mm?|ss?|S+|ZZ?Z?|a|A|x|X|W)"
+        "|".join(
+            (
+                r"Y{2,4}|M{1,4}|Do|D{1,4}|d{1,4}",
+                r"H{1,2}|h{1,2}|m{1,2}|s{1,2}|S+|Z{1,3}|[aAxXW]",
+            )
+        )
     )
     _ESCAPE_RE: ClassVar[Pattern[str]] = re.compile(r"\[[^\[\]]*\]")
 
