@@ -462,7 +462,7 @@ class DateTimeParser:
         escaped_fmt = re.sub(self._ESCAPE_RE, "#", escaped_fmt)
 
         # Any number of S is the same as one.
-        # TODO: allow users to specify the number of digits to parse
+        # The number of S tokens does not limit how many digits are parsed.
         escaped_fmt = re.sub(r"S+", "S", escaped_fmt)
 
         escaped_data = re.findall(self._ESCAPE_RE, fmt)
