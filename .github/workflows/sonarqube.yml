@@ -14,7 +14,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: sonarqube-${{ github.ref }}
+  group: sonarqube-v2-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
