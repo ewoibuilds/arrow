@@ -23,10 +23,7 @@ from typing import (
     overload,
 )
 
-try:
-    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
-except ImportError:
-    from backports.zoneinfo import ZoneInfo, ZoneInfoNotFoundError  # type: ignore[import-not-found, no-redef]
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from arrow import locales
 from arrow.constants import DEFAULT_LOCALE

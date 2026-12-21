@@ -1,6 +1,11 @@
 Changelog
 =========
 
+Unreleased
+----------
+
+- [CHANGED] Dropped support for Python 3.8 and 3.9, which are end-of-life. Python 3.10 or newer is required.
+
 1.4.0 (2025-10-18)
 ------------------
 

@@ -5,10 +5,7 @@ from decimal import Decimal
 import pytest
 from dateutil import tz
 
-try:
-    from zoneinfo import ZoneInfo
-except ImportError:
-    from backports.zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo
 
 from arrow import Arrow
 from arrow.parser import ParserError

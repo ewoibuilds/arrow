@@ -1,7 +1,4 @@
-try:
-    import zoneinfo
-except ImportError:
-    from backports import zoneinfo
+import zoneinfo
 from dateutil.zoneinfo import get_zonefile_instance
 
 

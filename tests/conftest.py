@@ -2,10 +2,7 @@ from datetime import datetime
 
 import pytest
 
-try:
-    from zoneinfo import ZoneInfo
-except ImportError:
-    from backports.zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo
 
 from arrow import arrow, factory, formatter, locales, parser
 
