@@ -2910,7 +2910,6 @@ class IcelandicLocale(Locale):
                     "Icelandic Locale does not support units with a delta of zero. "
                     "Please consider making a contribution to fix this issue."
                 )
-                # FIXME: handle when delta is 0
 
         return form.format(abs(delta))
 
