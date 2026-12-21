@@ -247,7 +247,7 @@ class DateTimeParser:
                 self._generate_pattern_re
             )
 
-    # TODO: since we support more than ISO 8601, we should rename this function
+    # NOTE: this also supports more than ISO 8601; the name is kept for API compatibility
     # IDEA: break into multiple functions
     def parse_iso(
         self, datetime_string: str, normalize_whitespace: bool = False
