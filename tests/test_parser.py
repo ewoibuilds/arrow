@@ -6,10 +6,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from dateutil import tz
 
-try:
-    from zoneinfo import ZoneInfo
-except ImportError:
-    from backports.zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo
 
 import arrow
 from arrow import formatter, parser
