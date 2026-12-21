@@ -273,7 +273,7 @@ class Locale:
         return {elem.lower(): i for i, elem in enumerate(lst[1:], 1)}
 
     def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
-        # TODO: remove cast
+        # cast needed: base timeframes values are typed as a Union (_TimeFrameElements)
         return cast(str, self.timeframes[timeframe]).format(trunc(abs(delta)))
 
     def _format_relative(
