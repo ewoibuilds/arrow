@@ -238,7 +238,7 @@ class Arrow:
     @classmethod
     def fromtimestamp(
         cls,
-        timestamp: Union[int, float, str],
+        timestamp: int | float | str,
         tzinfo: Optional[TZ_EXPR] = None,
     ) -> "Arrow":
         """Constructs an :class:`Arrow <arrow.arrow.Arrow>` object from a timestamp, converted to
