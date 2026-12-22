@@ -5487,7 +5487,7 @@ class SerbianLocale(Locale):
     future = "za {0}"
     and_word = "i"
 
-    timeframes: ClassVar[Mapping[TimeFrameLiteral, Union[str, Mapping[str, str]]]] = {
+    timeframes: ClassVar[Mapping[TimeFrameLiteral, str | Mapping[str, str]]] = {
         "now": "sada",
         "second": "sekundu",
         "seconds": {"double": "{0} sekunde", "higher": "{0} sekundi"},
