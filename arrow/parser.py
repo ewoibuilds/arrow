@@ -562,7 +562,7 @@ class DateTimeParser:
     def _parse_token(
         self,
         token: Literal["X"],
-        value: Union[str, bytes, SupportsFloat, bytearray],
+        value: str | bytes | SupportsFloat | bytearray,
         parts: _Parts,
     ) -> None: ...  # pragma: no cover
 
