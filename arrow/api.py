@@ -60,7 +60,7 @@ def get(
 
 @overload
 def get(
-    __arg1: Union[datetime, date],
+    __arg1: datetime | date,
     __arg2: TZ_EXPR,
     *,
     locale: str = DEFAULT_LOCALE,
