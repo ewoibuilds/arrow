@@ -16,9 +16,6 @@ from arrow.factory import ArrowFactory
 # internal default factory.
 _factory = ArrowFactory()
 
-# TODO: Use Positional Only Argument (https://www.python.org/dev/peps/pep-0570/)
-#  after Python 3.7 deprecation
-
 
 @overload
 def get(
@@ -51,6 +48,7 @@ def get(
         str,
         Tuple[int, int, int],
     ],
+    /,
     *,
     locale: str = DEFAULT_LOCALE,
     tzinfo: Optional[TZ_EXPR] = None,
@@ -62,6 +60,7 @@ def get(
 def get(
     __arg1: datetime | date,
     __arg2: TZ_EXPR,
+    /,
     *,
     locale: str = DEFAULT_LOCALE,
     tzinfo: Optional[TZ_EXPR] = None,
@@ -73,6 +72,7 @@ def get(
 def get(
     __arg1: str,
     __arg2: Union[str, List[str]],
+    /,
     *,
     locale: str = DEFAULT_LOCALE,
     tzinfo: Optional[TZ_EXPR] = None,
