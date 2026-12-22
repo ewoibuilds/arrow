@@ -5317,7 +5317,7 @@ class SamiLocale(Locale):
     past = "{0} dassái"
     future = "{0} "  # NOTE: couldn't find preposition for Sami here, none needed?
 
-    timeframes: ClassVar[Mapping[TimeFrameLiteral, Union[str, Mapping[str, str]]]] = {
+    timeframes: ClassVar[Mapping[TimeFrameLiteral, str | Mapping[str, str]]] = {
         "now": "dál",
         "second": "sekunda",
         "seconds": "{0} sekundda",
