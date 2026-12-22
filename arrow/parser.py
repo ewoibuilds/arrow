@@ -554,7 +554,7 @@ class DateTimeParser:
             "s",
             "x",
         ],
-        value: Union[str, bytes, SupportsInt, bytearray],
+        value: str | bytes | SupportsInt | bytearray,
         parts: _Parts,
     ) -> None: ...  # pragma: no cover
 
