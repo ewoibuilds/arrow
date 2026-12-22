@@ -419,7 +419,7 @@ class Arrow:
         cls,
         frame: _T_FRAMES,
         start: "Arrow | dt_datetime",
-        end: Union["Arrow", dt_datetime, None] = None,
+        end: "Arrow | dt_datetime | None" = None,
         tz: Optional[TZ_EXPR] = None,
         limit: Optional[int] = None,
     ) -> Generator["Arrow", None, None]:
