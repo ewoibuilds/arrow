@@ -10,7 +10,7 @@ from datetime import date, datetime, timezone
 from datetime import tzinfo as dt_tzinfo
 from decimal import Decimal
 from time import struct_time
-from typing import Any, Dict, List, Optional, Tuple, Type, Union, overload
+from typing import Any, Dict, List, Optional, Tuple, Type, overload
 
 from arrow import parser
 from arrow.arrow import TZ_EXPR, Arrow
@@ -43,17 +43,17 @@ class ArrowFactory:
     @overload
     def get(
         self,
-        __obj: Union[
-            Arrow,
-            datetime,
-            date,
-            struct_time,
-            dt_tzinfo,
-            int,
-            float,
-            str,
-            Tuple[int, int, int],
-        ],
+        __obj: (
+            Arrow
+            | datetime
+            | date
+            | struct_time
+            | dt_tzinfo
+            | int
+            | float
+            | str
+            | Tuple[int, int, int]
+        ),
         *,
         locale: str = DEFAULT_LOCALE,
         tzinfo: Optional[TZ_EXPR] = None,
