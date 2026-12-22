@@ -5659,7 +5659,7 @@ class LuxembourgishLocale(Locale):
     def describe(
         self,
         timeframe: TimeFrameLiteral,
-        delta: Union[int, float] = 0,
+        delta: int | float = 0,
         only_distance: bool = False,
     ) -> str:
         if not only_distance:
