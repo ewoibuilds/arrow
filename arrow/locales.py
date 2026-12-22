@@ -5680,7 +5680,7 @@ class ZuluLocale(Locale):
     future = "{0} "
     and_word = "futhi"
 
-    timeframes: ClassVar[Mapping[TimeFrameLiteral, Union[Mapping[str, str], str]]] = {
+    timeframes: ClassVar[Mapping[TimeFrameLiteral, Mapping[str, str] | str]] = {
         "now": "manje",
         "second": {"past": "umzuzwana", "future": "ngomzuzwana"},
         "seconds": {"past": "{0} imizuzwana", "future": "{0} ngemizuzwana"},
