@@ -375,7 +375,7 @@ class DateTimeParser:
     def parse(
         self,
         datetime_string: str,
-        fmt: Union[List[str], str],
+        fmt: List[str] | str,
         normalize_whitespace: bool = False,
     ) -> datetime:
         """
