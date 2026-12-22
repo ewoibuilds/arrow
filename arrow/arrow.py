@@ -418,7 +418,7 @@ class Arrow:
     def range(
         cls,
         frame: _T_FRAMES,
-        start: Union["Arrow", dt_datetime],
+        start: "Arrow | dt_datetime",
         end: Union["Arrow", dt_datetime, None] = None,
         tz: Optional[TZ_EXPR] = None,
         limit: Optional[int] = None,
